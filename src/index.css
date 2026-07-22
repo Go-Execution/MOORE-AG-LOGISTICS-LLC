@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+
+  /* --- Field & Soil palette (Desert Southwest agriculture) --- */
+  --ink: #22271f;          /* deep field-shadow, primary text */
+  --ink-soft: #4b5343;     /* secondary text */
+  --canvas: #f4f1e9;       /* limestone paper, page background */
+  --canvas-alt: #ebe6da;   /* subtle section band */
+  --field: #3b4a2f;        /* deep olive brand green */
+  --field-deep: #2b3623;   /* darker green for footer/overlays */
+  --growth: #6b7b4a;       /* lighter working green */
+  --harvest: #c69a3e;      /* wheat/harvest gold, used sparingly */
+  --cinematic: #14170f;    /* near-black cinematic ground */
+  --line: rgba(34, 39, 31, 0.14);
+
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+
+  --maxw: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--canvas);
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--harvest);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: var(--harvest);
+  display: inline-block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.7rem;
+  border: 1.5px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.btn-solid { background: var(--field); color: #f4f1e9; }
+.btn-solid:hover { background: var(--field-deep); transform: translateY(-2px); }
+.btn-gold { background: var(--harvest); color: var(--cinematic); }
+.btn-gold:hover { background: #b1872f; transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: #f4f1e9; border-color: rgba(244, 241, 233, 0.6); }
+.btn-ghost:hover { border-color: #f4f1e9; background: rgba(244, 241, 233, 0.1); }
+.btn-outline { background: transparent; color: var(--field); border-color: var(--field); }
+.btn-outline:hover { background: var(--field); color: var(--canvas); }
+
+/* Section rhythm */
+.section { padding-block: clamp(4.5rem, 9vw, 8rem); }
+.section-band { background: var(--canvas-alt); }
+
+.section-head { max-width: 640px; }
+.section-head h2 {
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+  margin-top: 1.1rem;
+  text-transform: uppercase;
+}
+.section-head p { color: var(--ink-soft); margin-top: 1.1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
