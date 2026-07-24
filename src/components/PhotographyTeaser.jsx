@@ -1,36 +1,37 @@
-/*
- * Compact Photography teaser — homepage anchor for the Photography nav item.
- * The full portfolio lives on the dedicated Photography page (§6.4); here we
- * only hint at it so service sections stay clean (§3 Design Intent).
- * TEMPORARY stock images — replace with original photography (§9.1).
- */
+import { Link } from 'react-router-dom'
+
 const SHOTS = [
-  { src: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80', alt: 'Wheat field at sunset' },
-  { src: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=800&q=80', alt: 'Green crop rows' },
-  { src: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80', alt: 'Open agricultural field' },
-  { src: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80', alt: 'Field operations at golden hour' },
+  { src: '/images/Bell Pep/BP harv PHN.png', alt: 'Bell peppers harvest' },
+  { src: '/images/Watermelons Plants.jpg', alt: 'Watermelon plants' },
+  { src: '/images/Baby Leaf -2 PHN.JPG', alt: 'Baby leaf field' },
+  { src: '/images/Let 3 line PHN.png', alt: 'Lettuce field lines' },
 ]
 
 export default function PhotographyTeaser() {
   return (
-    <section id="photography" className="photo-teaser">
-      <div className="photo-teaser__strip">
-        {SHOTS.map((s, i) => (
-          <div className="photo-teaser__cell" key={i} data-reveal="scale" style={{ '--reveal-delay': `${i * 110}ms` }}>
-            <img src={s.src} alt={s.alt} loading="lazy" />
-          </div>
-        ))}
-        <div className="photo-teaser__overlay">
-          <div className="container">
-            <p className="eyebrow" data-reveal="fade">Photography</p>
-            <h2 data-reveal>Original imagery from the field.</h2>
-            <p data-reveal style={{ '--reveal-delay': '90ms' }}>
-              No stock. No stand-ins. Every frame captured during real
-              consulting and research across the Desert Southwest.
-            </p>
-            <a className="btn btn-gold" href="#contact" data-reveal style={{ '--reveal-delay': '160ms' }}>View the portfolio</a>
+    <section id="photography" className="section" style={{ paddingTop: '0' }}>
+      <div className="container">
+        
+        <div className="editorial-panel">
+          <p className="eyebrow" data-reveal="fade">Photography</p>
+          <h2 data-reveal className="mega-title" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>Original imagery<br />from the field.</h2>
+          <p data-reveal style={{ '--reveal-delay': '90ms', color: 'var(--ink-soft)' }}>
+            No stock. No stand-ins. Every frame captured during real
+            consulting and research across the Desert Southwest.
+          </p>
+          <div data-reveal style={{ '--reveal-delay': '160ms' }}>
+            <Link className="btn btn-gold" to="/photography">View the portfolio</Link>
           </div>
         </div>
+
+        <div className="editorial-grid">
+          {SHOTS.map((s, i) => (
+            <div className="editorial-grid-item no-pad" key={i} data-reveal="scale" style={{ '--reveal-delay': `${i * 110}ms` }}>
+              <img src={s.src} alt={s.alt} loading="lazy" />
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
   )

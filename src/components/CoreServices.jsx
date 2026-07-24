@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 /*
  * Section 4.3 — Core Services.
  * Concise introduction to the two primary service categories with a direct
@@ -9,21 +11,21 @@ const SERVICES = [
     id: 'agronomic',
     index: '01',
     title: 'Agronomic Services',
-    img: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1100&q=80',
+    img: '/images/12 Canteloupe PHN.png',
     alt: 'Rows of healthy crops in a managed production field',
     blurb:
       'Practical field experience and analytical decision-making applied to soil fertility, plant nutrition, crop health, and diagnosis — customized to your operation.',
-    href: '#contact',
+    href: '/agronomic-services',
   },
   {
     id: 'research',
     index: '02',
     title: 'Research & Development',
-    img: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1100&q=80',
+    img: '/images/Variety/Variety trials PHN-2.png',
     alt: 'Marked agricultural field trial plots',
     blurb:
       'Structured field trials built on accuracy and consistency — from trial planning and implementation through monitoring, data collection, and dependable reporting.',
-    href: '#contact',
+    href: '/research',
   },
 ]
 
@@ -49,16 +51,15 @@ export default function CoreServices() {
               style={{ '--reveal-delay': `${i * 120}ms` }}
             >
               <div className="svc-card__media">
-                {/* TEMPORARY stock image — replace with original photography (§3) */}
                 <img src={s.img} alt={s.alt} loading="lazy" />
                 <span className="svc-card__index">{s.index}</span>
               </div>
               <div className="svc-card__body">
                 <h3>{s.title}</h3>
                 <p>{s.blurb}</p>
-                <a className="svc-card__link" href={s.href}>
+                <Link className="svc-card__link" to={s.href}>
                   Explore {s.title} <span aria-hidden="true">→</span>
-                </a>
+                </Link>
               </div>
             </article>
           ))}

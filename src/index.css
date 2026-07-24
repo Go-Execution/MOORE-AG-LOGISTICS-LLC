@@ -1,20 +1,20 @@
 :root {
   color-scheme: light;
 
-  /* --- Field & Soil palette (Desert Southwest agriculture) --- */
-  --ink: #22271f;          /* deep field-shadow, primary text */
-  --ink-soft: #4b5343;     /* secondary text */
-  --canvas: #f4f1e9;       /* limestone paper, page background */
-  --canvas-alt: #ebe6da;   /* subtle section band */
-  --field: #3b4a2f;        /* deep olive brand green */
-  --field-deep: #2b3623;   /* darker green for footer/overlays */
-  --growth: #6b7b4a;       /* lighter working green */
-  --harvest: #c69a3e;      /* wheat/harvest gold, used sparingly */
-  --cinematic: #14170f;    /* near-black cinematic ground */
-  --line: rgba(34, 39, 31, 0.14);
+  /* --- Logo Palette (Editorial / Earthy) --- */
+  --ink: #06152a;          /* deep navy (logo background), primary text */
+  --ink-soft: #30415a;     /* lighter navy for secondary text */
+  --canvas: #f8f6f0;       /* warm editorial cream */
+  --canvas-alt: #eeebe3;   /* slightly deeper cream */
+  --field: #61a62d;        /* logo leaf green */
+  --field-deep: #4d8623;   /* darker green for hover/footer */
+  --growth: #82c451;       /* lighter accent green */
+  --harvest: #c3151c;      /* logo red line, used for accents/buttons */
+  --cinematic: #041021;    /* very dark navy for footers/hero */
+  --line: var(--ink);      /* strict 1px borders use ink color */
 
-  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --display: 'Playfair Display', 'Times New Roman', serif;
+  --body: 'Lora', Georgia, serif;
 
   --maxw: 1180px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -89,12 +89,12 @@ h1, h2, h3, h4 {
   gap: 0.6rem;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
-.btn-solid { background: var(--field); color: #f4f1e9; }
+.btn-solid { background: var(--field); color: var(--canvas); }
 .btn-solid:hover { background: var(--field-deep); transform: translateY(-2px); }
-.btn-gold { background: var(--harvest); color: var(--cinematic); }
-.btn-gold:hover { background: #b1872f; transform: translateY(-2px); }
-.btn-ghost { background: transparent; color: #f4f1e9; border-color: rgba(244, 241, 233, 0.6); }
-.btn-ghost:hover { border-color: #f4f1e9; background: rgba(244, 241, 233, 0.1); }
+.btn-gold { background: var(--harvest); color: var(--canvas); }
+.btn-gold:hover { background: #b31b20; transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--canvas); border-color: rgba(252, 252, 252, 0.6); }
+.btn-ghost:hover { border-color: var(--canvas); background: rgba(252, 252, 252, 0.1); }
 .btn-outline { background: transparent; color: var(--field); border-color: var(--field); }
 .btn-outline:hover { background: var(--field); color: var(--canvas); }
 

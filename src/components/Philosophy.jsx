@@ -3,8 +3,7 @@
  * The bridge between the emotional introduction and the professional services.
  * Reinforces credibility without repeating the documentary's narrative (§4.2).
  */
-const PHILO_IMG =
-  'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1200&q=80'
+const PHILO_IMG = '/images/Let harv sunset.jpg'
 
 export default function Philosophy() {
   return (
@@ -37,9 +36,8 @@ export default function Philosophy() {
         </div>
 
         <figure className="philo__figure" data-reveal="right">
-          {/* TEMPORARY stock image — replace with original field photography (§3) */}
-          <img src={PHILO_IMG} alt="Agronomist inspecting crop health in a production field at sunrise" loading="lazy" />
-          <figcaption>Desert Southwest production agriculture, early morning field inspection.</figcaption>
+          <img src={PHILO_IMG} alt="Agronomist inspecting crop health in a production field at sunset" loading="lazy" />
+          <figcaption>Desert Southwest production agriculture, early evening field inspection.</figcaption>
         </figure>
       </div>
     </section>

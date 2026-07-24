@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { KineticTextReveal } from './ui/KineticTextReveal'
 
 /*
  * Section 4.1 / 8.1 — Flagship Documentary.
@@ -58,8 +59,13 @@ export default function Documentary({ onSkip }) {
       <div className="doc__content container">
         <p className="eyebrow">A Film by MOORE AG LOGISTICS LLC</p>
         <h1 className="doc__title">
-          Grown from the ground up.<br />
-          <span>Rooted in the work.</span>
+          <KineticTextReveal 
+            text={"Real agriculture requires\nreal work."}
+            splitBy="lines"
+            direction="right"
+            stagger={0.14}
+            distance={22}
+          />
         </h1>
         <p className="doc__lede">
           Before we say a word about services, watch the work. Real fields, real

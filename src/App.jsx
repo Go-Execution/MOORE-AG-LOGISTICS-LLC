@@ -1,35 +1,36 @@
-import { useRef } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import Nav from './components/Nav.jsx'
-import Documentary from './components/Documentary.jsx'
-import Philosophy from './components/Philosophy.jsx'
-import CoreServices from './components/CoreServices.jsx'
-import PhotographyTeaser from './components/PhotographyTeaser.jsx'
-import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import Home from './pages/Home.jsx'
+import AgronomicServices from './pages/AgronomicServices.jsx'
+import Research from './pages/Research.jsx'
+import Photography from './pages/Photography.jsx'
+import About from './pages/About.jsx'
+import ContactPage from './pages/ContactPage.jsx'
 import useScrollReveal from './hooks/useScrollReveal.js'
 import './App.css'
 
 export default function App() {
-  const afterDoc = useRef(null)
   useScrollReveal()
+  const location = useLocation()
 
-  // Skip Video / Scroll: move the visitor past the documentary without ever
-  // gating content (Master Plan §4.1, §5).
-  const skip = () => {
-    afterDoc.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  // Scroll to top on route change
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.pathname])
 
   return (
     <>
       <Nav />
-      <main>
-        <Documentary onSkip={skip} />
-        <div ref={afterDoc} />
-        <Philosophy />
-        <CoreServices />
-        <PhotographyTeaser />
-        <Contact />
-      </main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/agronomic-services" element={<AgronomicServices />} />
+        <Route path="/research" element={<Research />} />
+        <Route path="/photography" element={<Photography />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<ContactPage />} />
+      </Routes>
       <Footer />
     </>
   )

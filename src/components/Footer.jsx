@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 /*
  * Section 4.5 — Footer.
  * Consistent across the site: company name, navigation, contact, social,
@@ -5,14 +7,27 @@
  */
 const YEAR = new Date().getFullYear()
 
-const NAV = ['Home', 'Agronomic Services', 'Research & Development', 'Photography', 'About', 'Contact']
+const NAV = [
+  { label: 'Home', to: '/' },
+  { label: 'Agronomic Services', to: '/agronomic-services' },
+  { label: 'Research & Development', to: '/research' },
+  { label: 'Photography', to: '/photography' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' }
+]
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand" data-reveal style={{ '--reveal-delay': '0ms' }}>
-          <span className="footer__name">MOORE AG LOGISTICS LLC</span>
+          <Link to="/">
+            <img
+              src="/logo/logo.png"
+              alt="MOORE AG LOGISTICS LLC"
+              style={{ height: '72px', display: 'block', marginBottom: '1rem' }}
+            />
+          </Link>
           <p>
             Practical, science-based agronomic consulting and agricultural
             research for production agriculture.
@@ -23,7 +38,7 @@ export default function Footer() {
           <h4>Explore</h4>
           <ul>
             {NAV.map((n) => (
-              <li key={n}><a href="#top">{n}</a></li>
+              <li key={n.label}><Link to={n.to}>{n.label}</Link></li>
             ))}
           </ul>
         </nav>
