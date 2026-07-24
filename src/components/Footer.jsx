@@ -1,25 +1,23 @@
 import { Link } from 'react-router-dom'
+import { FaLinkedinIn, FaInstagram, FaYoutube, FaPhone, FaEnvelope } from 'react-icons/fa'
 
-/*
- * Section 4.5 — Footer.
- * Consistent across the site: company name, navigation, contact, social,
- * copyright, privacy/legal (§4.5).
- */
 const YEAR = new Date().getFullYear()
 
 const NAV = [
-  { label: 'Home', to: '/' },
-  { label: 'Agronomic Services', to: '/agronomic-services' },
-  { label: 'Research & Development', to: '/research' },
-  { label: 'Photography', to: '/photography' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' }
+  { label: 'Home',                  to: '/' },
+  { label: 'Agronomic Services',    to: '/agronomic-services' },
+  { label: 'Research & Development',to: '/research' },
+  { label: 'Photography',           to: '/photography' },
+  { label: 'About',                 to: '/about' },
+  { label: 'Contact',               to: '/contact' },
 ]
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__grid">
+
+        {/* Brand */}
         <div className="footer__brand" data-reveal style={{ '--reveal-delay': '0ms' }}>
           <Link to="/">
             <img
@@ -34,6 +32,7 @@ export default function Footer() {
           </p>
         </div>
 
+        {/* Navigation */}
         <nav className="footer__nav" aria-label="Footer" data-reveal style={{ '--reveal-delay': '90ms' }}>
           <h4>Explore</h4>
           <ul>
@@ -43,17 +42,33 @@ export default function Footer() {
           </ul>
         </nav>
 
+        {/* Contact */}
         <div className="footer__contact" data-reveal style={{ '--reveal-delay': '180ms' }}>
           <h4>Contact</h4>
-          {/* TODO: replace placeholder contact details */}
-          <p><a href="tel:+10000000000">(000) 000-0000</a></p>
-          <p><a href="mailto:info@mooreaglogistics.com">info@mooreaglogistics.com</a></p>
-          <div className="footer__social">
-            <a href="#" aria-label="LinkedIn">in</a>
-            <a href="#" aria-label="Instagram">ig</a>
-            <a href="#" aria-label="YouTube">yt</a>
+
+          <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0 0 0.5rem' }}>
+            <FaPhone style={{ color: 'var(--harvest)', flexShrink: 0 }} />
+            <a href="tel:+10000000000">(000) 000-0000</a>
+          </p>
+
+          <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0 0 0.5rem' }}>
+            <FaEnvelope style={{ color: 'var(--harvest)', flexShrink: 0 }} />
+            <a href="mailto:info@mooreaglogistics.com">info@mooreaglogistics.com</a>
+          </p>
+
+          <div className="footer__social" style={{ marginTop: '1.4rem' }}>
+            <a href="#" aria-label="LinkedIn" title="LinkedIn">
+              <FaLinkedinIn />
+            </a>
+            <a href="#" aria-label="Instagram" title="Instagram">
+              <FaInstagram />
+            </a>
+            <a href="#" aria-label="YouTube" title="YouTube">
+              <FaYoutube />
+            </a>
           </div>
         </div>
+
       </div>
 
       <div className="footer__bar">
