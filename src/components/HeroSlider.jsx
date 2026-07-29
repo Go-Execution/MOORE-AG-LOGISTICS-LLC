@@ -47,7 +47,7 @@ export default function HeroSlider({ onSkip }) {
         <p className="eyebrow" style={{ color: '#fcfcfc' }}>MOORE AG LOGISTICS LLC</p>
         <h1 className="doc__title" style={{ color: '#fcfcfc' }}>
           <KineticTextReveal 
-            text={"Grown from the ground up.\nRooted in the work."}
+            text={"Building bridges between growers,\nscience, and society"}
             splitBy="lines"
             direction="right"
             stagger={0.14}
@@ -55,7 +55,7 @@ export default function HeroSlider({ onSkip }) {
           />
         </h1>
         <p className="doc__lede" style={{ color: 'rgba(252,252,252,0.9)' }}>
-          Real fields, real operations, real production agriculture in the Desert Southwest.
+          With decades of decisions comes the responsibility of getting the next one right.
         </p>
 
         <div className="doc__actions">

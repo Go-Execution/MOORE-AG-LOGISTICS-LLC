@@ -14,7 +14,7 @@ const SERVICES = [
     img: '/images/12 Canteloupe PHN.png',
     alt: 'Rows of healthy crops in a managed production field',
     blurb:
-      'Practical field experience and analytical decision-making applied to soil fertility, plant nutrition, crop health, and diagnosis — customized to your operation.',
+      'Practical field experience combined with scientific analysis to deliver customized solutions for soil fertility, plant nutrition, crop health, and crop diagnostics.',
     href: '/agronomic-services',
   },
   {
@@ -24,7 +24,7 @@ const SERVICES = [
     img: '/images/Variety/Variety trials PHN-2.png',
     alt: 'Marked agricultural field trial plots',
     blurb:
-      'Structured field trials built on accuracy and consistency — from trial planning and implementation through monitoring, data collection, and dependable reporting.',
+      'Scientifically designed research conducted with precision, consistency, and attention to detail—from protocol development and implementation through monitoring, data collection, statistical analysis, and technical reporting.',
     href: '/research',
   },
 ]

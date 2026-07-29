@@ -22,10 +22,10 @@ export default function Research() {
           
           <div className="editorial-panel">
             <p className="editorial-lead">
-              Structured field trials built on accuracy and consistency — from trial planning and implementation through monitoring, data collection, and dependable reporting.
+              Scientifically designed research conducted with precision, consistency, and attention to detail—from protocol development and implementation through monitoring, data collection, statistical analysis, and technical reporting
             </p>
             <p style={{ color: 'var(--ink-soft)' }}>
-              We collaborate with seed companies, chemical manufacturers, and universities to conduct independent, rigorous field trials. Our research plots are managed to precise specifications to ensure statistical significance and real-world applicability for Desert Southwest production agriculture.
+              We collaborate with seed companies, agricultural product manufacturers and distributors, growers, researchers, and industry partners to conduct scientifically designed field trials and replicated research studies.
             </p>
           </div>
 

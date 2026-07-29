@@ -3,7 +3,7 @@
  * The bridge between the emotional introduction and the professional services.
  * Reinforces credibility without repeating the documentary's narrative (§4.2).
  */
-const PHILO_IMG = '/images/Let harv sunset.jpg'
+const PHILO_IMG = '/images/Let harv sunset.png' // Temporarily replaced low-res image
 
 export default function Philosophy() {
   return (
@@ -12,20 +12,13 @@ export default function Philosophy() {
         <div className="philo__text">
           <p className="eyebrow" data-reveal="fade">Our Philosophy</p>
           <h2 data-reveal>
-            Practical, science-based decisions made in the field — not from
-            behind a desk.
+            Helping growers make informed decisions through science, experience, and trusted professional guidance
           </h2>
           <p data-reveal style={{ '--reveal-delay': '80ms' }}>
-            MOORE AG LOGISTICS LLC was built on a straightforward belief: sound
-            agronomy comes from time spent in production fields, careful
-            observation, and honest communication. We pair real-world experience
-            with analytical rigor to help growers make confident decisions about
-            soil fertility, plant nutrition, and crop health.
+            At MOORE AG LOGISTICS LLC, we believe sound agronomic decisions are built on science, practical field experience, and objective evaluation. Every operation presents unique opportunities and challenges, requiring recommendations based on careful observation, analytical data, and an understanding of commercial production agriculture.
           </p>
           <p data-reveal style={{ '--reveal-delay': '140ms' }}>
-            We don't sell hype. We diagnose what's actually happening in your
-            operation, explain it clearly, and recommend solutions we would stand
-            behind on our own ground.
+            We believe credibility is earned through technical competence, honest communication, and consistently placing our clients' interests first. Whether providing agronomic consulting or conducting applied research, our commitment is to deliver accurate information, practical solutions, and dependable service that help clients make informed management decisions with confidence.
           </p>
 
           <ul className="philo__values">
@@ -36,7 +29,7 @@ export default function Philosophy() {
         </div>
 
         <figure className="philo__figure" data-reveal="right">
-          <img src={PHILO_IMG} alt="Agronomist inspecting crop health in a production field at sunset" loading="lazy" />
+          <img src={PHILO_IMG} alt="Agronomist inspecting crop health in a production field at sunset" loading="lazy" style={{ objectPosition: 'right' }} />
           <figcaption>Desert Southwest production agriculture, early evening field inspection.</figcaption>
         </figure>
       </div>

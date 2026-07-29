@@ -14,11 +14,7 @@ export default function PhotographyTeaser() {
         
         <div className="editorial-panel">
           <p className="eyebrow" data-reveal="fade">Photography</p>
-          <h2 data-reveal className="mega-title" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>Original imagery<br />from the field.</h2>
-          <p data-reveal style={{ '--reveal-delay': '90ms', color: 'var(--ink-soft)' }}>
-            No stock. No stand-ins. Every frame captured during real
-            consulting and research across the Desert Southwest.
-          </p>
+          <h2 data-reveal className="mega-title" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>ORIGINAL MOORE AG LOGISTICS LLC<br />IMAGES</h2>
           <div data-reveal style={{ '--reveal-delay': '160ms' }}>
             <Link className="btn btn-gold" to="/photography">View the portfolio</Link>
           </div>

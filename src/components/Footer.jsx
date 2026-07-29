@@ -18,7 +18,7 @@ export default function Footer() {
       <div className="container footer__grid">
 
         {/* Brand */}
-        <div className="footer__brand" data-reveal style={{ '--reveal-delay': '0ms' }}>
+        <div className="footer__brand" data-reveal style={{ '--reveal-delay': '0ms', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <Link to="/">
             <img
               src="/logo/logo.png"
