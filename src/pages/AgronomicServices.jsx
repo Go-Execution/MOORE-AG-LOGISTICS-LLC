@@ -22,7 +22,7 @@ export default function AgronomicServices() {
           
           <div className="editorial-panel">
             <p className="editorial-lead">
-              Practical field experience and objective agronomic guidance for soil fertility, plant nutrition, crop health, and crop diagnostics.
+              Practical field experience combined with scientific analysis to deliver customized solutions for soil fertility, plant nutrition, crop health, and crop diagnostics.
             </p>
             <p style={{ color: 'var(--ink-soft)' }}>
               We partner directly with growers across the Desert Southwest to build robust agronomic programs. From preplant soil sampling to in-season tissue testing, our approach relies on data-driven science balanced by decades of experience.
