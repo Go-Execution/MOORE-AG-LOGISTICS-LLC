@@ -31,12 +31,12 @@ export default function Contact() {
             <div data-reveal="left" style={{ '--reveal-delay': '120ms' }}>
               <dt>Telephone</dt>
               {/* TODO: replace with company phone number */}
-              <dd><a href="tel:+10000000000">(000) 000-0000</a></dd>
+              <dd><a href="tel:+19284465642">(928) 446-5642</a></dd>
             </div>
             <div data-reveal="left" style={{ '--reveal-delay': '200ms' }}>
               <dt>Email</dt>
               {/* TODO: replace with professional email address */}
-              <dd><a href="mailto:info@mooreaglogistics.com">info@mooreaglogistics.com</a></dd>
+              <dd><a href="mailto:mmoore@mooreaglogistics.com">mmoore@mooreaglogistics.com</a></dd>
             </div>
             <div data-reveal="left" style={{ '--reveal-delay': '280ms' }}>
               <dt>Service Area</dt>
@@ -45,7 +45,7 @@ export default function Contact() {
           </dl>
         </div>
 
-        <div className="contact__form-wrap" data-reveal="right">
+        <div className="contact__form-wrap" data-reveal="right" style={{ visibility: 'hidden', display: 'none' }}>
           {sent ? (
             <div className="contact__success" role="status">
               <h3>Message received.</h3>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FaLinkedinIn, FaInstagram, FaYoutube, FaPhone, FaEnvelope } from 'react-icons/fa'
+import { FaLinkedinIn, FaPhone, FaEnvelope } from 'react-icons/fa'
 
 const YEAR = new Date().getFullYear()
 
@@ -48,23 +48,17 @@ export default function Footer() {
 
           <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0 0 0.5rem' }}>
             <FaPhone style={{ color: 'var(--harvest)', flexShrink: 0 }} />
-            <a href="tel:+10000000000">(000) 000-0000</a>
+            <a href="tel:+19284465642">(928) 446-5642</a>
           </p>
 
           <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0 0 0.5rem' }}>
             <FaEnvelope style={{ color: 'var(--harvest)', flexShrink: 0 }} />
-            <a href="mailto:info@mooreaglogistics.com">info@mooreaglogistics.com</a>
+            <a href="mailto:mmoore@mooreaglogistics.com">mmoore@mooreaglogistics.com</a>
           </p>
 
           <div className="footer__social" style={{ marginTop: '1.4rem' }}>
-            <a href="#" aria-label="LinkedIn" title="LinkedIn">
+            <a href="https://www.linkedin.com/company/moore-ag-logistics-llc/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
               <FaLinkedinIn />
-            </a>
-            <a href="#" aria-label="Instagram" title="Instagram">
-              <FaInstagram />
-            </a>
-            <a href="#" aria-label="YouTube" title="YouTube">
-              <FaYoutube />
             </a>
           </div>
         </div>
@@ -75,8 +69,8 @@ export default function Footer() {
         <div className="container footer__bar-inner">
           <span>© {YEAR} MOORE AG LOGISTICS LLC. All rights reserved.</span>
           <span className="footer__legal">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Use</a>
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms-of-use">Terms of Use</Link>
           </span>
         </div>
       </div>

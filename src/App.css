@@ -525,6 +525,7 @@
   opacity: 0;
   transform: translateY(26px);
   animation: heroIn 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  will-change: opacity, transform;
 }
 .doc__content .eyebrow   { animation-delay: 0.25s; }
 .doc__content .doc__title { animation-delay: 0.4s; }
@@ -537,6 +538,7 @@
 .doc__media .doc__video,
 .doc__media .doc__fallback {
   animation: slowZoom 18s ease-out both;
+  will-change: transform;
 }
 @keyframes slowZoom {
   from { transform: scale(1.08); }

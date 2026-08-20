@@ -29,7 +29,8 @@ export default function HeroSlider({ onSkip }) {
             style={{
               backgroundImage: `url('${img}')`,
               opacity: i === currentIndex ? 1 : 0,
-              transition: 'opacity 1.5s ease-in-out',
+              visibility: i === currentIndex ? 'visible' : 'hidden',
+              transition: `opacity 1.5s ease-in-out, visibility 0s linear ${i === currentIndex ? '0s' : '1.5s'}`,
               position: 'absolute',
               top: 0,
               left: 0,

@@ -8,6 +8,8 @@ import Research from './pages/Research.jsx'
 import Photography from './pages/Photography.jsx'
 import About from './pages/About.jsx'
 import ContactPage from './pages/ContactPage.jsx'
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
+import TermsOfUse from './pages/TermsOfUse.jsx'
 import useScrollReveal from './hooks/useScrollReveal.js'
 import './App.css'
 
@@ -30,6 +32,8 @@ export default function App() {
         <Route path="/photography" element={<Photography />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-use" element={<TermsOfUse />} />
       </Routes>
       <Footer />
     </>

@@ -68,7 +68,7 @@ export const KineticTextReveal = forwardRef(
       stagger = 0.075,
       staggerFrom = "start",
       transition = { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
-      blur = true,
+      blur = false,
       autoPlay = true,
       delay = 0,
       onRevealStart,
