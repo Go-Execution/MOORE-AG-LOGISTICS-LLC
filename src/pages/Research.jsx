@@ -1,21 +1,23 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { KineticTextReveal } from '../components/ui/KineticTextReveal';
+import HeroSlider from '../components/HeroSlider.jsx';
 
 export default function Research() {
+  const afterDoc = useRef(null);
+
+  const skip = () => {
+    afterDoc.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
-    <main className="page" style={{ paddingTop: '120px' }}>
-      <div className="container">
-        <p className="eyebrow">Services</p>
-        <h1 className="mega-title">
-          <KineticTextReveal 
-            text={"Research &\nDevelopment"} 
-            splitBy="lines"
-            direction="right"
-            stagger={0.14}
-            distance={22}
-          />
-        </h1>
-      </div>
+    <main className="page">
+      <HeroSlider 
+        onSkip={skip} 
+        videoSrc="/videos/Research & Development.mp4"
+        eyebrow="Services"
+        title={"Research &\nDevelopment"}
+      />
+      <div ref={afterDoc} />
 
       <section className="section" style={{ paddingTop: '0' }}>
         <div className="container">

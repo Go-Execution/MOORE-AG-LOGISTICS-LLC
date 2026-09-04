@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
 import HeroSlider from '../components/HeroSlider.jsx'
 import Philosophy from '../components/Philosophy.jsx'
 import CoreServices from '../components/CoreServices.jsx'
@@ -13,7 +14,17 @@ export default function Home() {
 
   return (
     <main>
-      <HeroSlider onSkip={skip} />
+      <HeroSlider 
+        onSkip={skip} 
+        videoSrc="/videos/hero-section.mp4"
+        eyebrow="MOORE AG LOGISTICS LLC"
+        title={"Building bridges between growers,\nscience, and society"}
+        lede="With decades of decisions comes the responsibility of getting the next one right."
+      >
+        <Link to="/agronomic-services" className="btn btn-gold">
+          Explore Services
+        </Link>
+      </HeroSlider>
       <div ref={afterDoc} />
       <Philosophy />
       <CoreServices />
