@@ -17,14 +17,7 @@ export default function Home() {
       <HeroSlider 
         onSkip={skip} 
         videoSrc="/videos/hero-section.mp4"
-        eyebrow="MOORE AG LOGISTICS LLC"
-        title={"Building bridges between growers,\nscience, and society"}
-        lede="With decades of decisions comes the responsibility of getting the next one right."
-      >
-        <Link to="/agronomic-services" className="btn btn-gold">
-          Explore Services
-        </Link>
-      </HeroSlider>
+      />
       <div ref={afterDoc} />
       <Philosophy />
       <CoreServices />
