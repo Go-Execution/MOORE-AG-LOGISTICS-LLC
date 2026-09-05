@@ -16,7 +16,7 @@ export default function Research() {
           />
         </h1>
 
-        <div style={{ position: 'absolute', bottom: '1rem', right: '1rem', zIndex: 3 }}>
+        <div style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 9999 }}>
           <a 
             href="/videos/Research & Development.mp4"
             target="_blank"

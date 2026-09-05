@@ -70,7 +70,7 @@ export default function HeroSlider({ onSkip, videoSrc }) {
       </div>
 
       {videoSrc && (
-        <div style={{ position: 'absolute', bottom: '2rem', right: '2rem', zIndex: 3 }}>
+        <div style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 9999 }}>
           <a 
             href={videoSrc}
             target="_blank"
