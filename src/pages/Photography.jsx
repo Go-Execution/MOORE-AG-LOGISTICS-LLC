@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { KineticTextReveal } from '../components/ui/KineticTextReveal';
 
 const images = [
@@ -41,6 +41,15 @@ const images = [
 ];
 
 export default function Photography() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % images.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <main className="page" style={{ paddingTop: '120px' }}>
       <div className="container">
@@ -65,12 +74,83 @@ export default function Photography() {
             </p>
           </div>
 
-          <div className="editorial-grid" style={{ marginTop: '2rem' }}>
-            {images.map((img, i) => (
-              <div key={i} className="editorial-grid-item no-pad">
-                <img src={img} alt={`Field photography ${i + 1}`} loading="lazy" />
-              </div>
-            ))}
+          <div style={{
+            marginTop: '2rem',
+            backgroundColor: 'var(--ink)',
+            padding: '2rem',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: '4px'
+          }}>
+            <div style={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: '900px',
+              aspectRatio: '16/9',
+              overflow: 'hidden',
+              backgroundColor: 'transparent'
+            }}>
+              {images.map((img, i) => (
+                <img
+                  key={i}
+                  src={img}
+                  alt={`Field photography ${i + 1}`}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    opacity: i === currentIndex ? 1 : 0,
+                    transition: 'opacity 1s ease-in-out'
+                  }}
+                />
+              ))}
+
+              <button
+                onClick={() => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)}
+                style={{
+                  position: 'absolute',
+                  left: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'rgba(255,255,255,0.7)',
+                  border: 'none',
+                  padding: '0.75rem 1rem',
+                  cursor: 'pointer',
+                  zIndex: 10,
+                  borderRadius: '4px',
+                  fontWeight: 'bold'
+                }}
+              >
+                &#8592;
+              </button>
+              <button
+                onClick={() => setCurrentIndex((prev) => (prev + 1) % images.length)}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'rgba(255,255,255,0.7)',
+                  border: 'none',
+                  padding: '0.75rem 1rem',
+                  cursor: 'pointer',
+                  zIndex: 10,
+                  borderRadius: '4px',
+                  fontWeight: 'bold'
+                }}
+              >
+                &#8594;
+              </button>
+            </div>
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: '1rem', color: 'var(--ink-soft)' }}>
+            Image {currentIndex + 1} of {images.length}
           </div>
         </div>
       </section>

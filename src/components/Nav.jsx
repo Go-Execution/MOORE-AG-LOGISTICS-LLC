@@ -28,7 +28,7 @@ export default function Nav() {
 
         <nav className={`nav__links ${open ? 'is-open' : ''}`} aria-label="Primary">
           {LINKS.map((l) => (
-            <Link key={l.label} to={l.to} onClick={close}>
+            <Link key={l.label} to={l.to} onClick={close} style={{ color: 'var(--harvest)', fontWeight: 'bold' }}>
               {l.label}
             </Link>
           ))}

@@ -16,21 +16,20 @@ export default function Research() {
           />
         </h1>
 
-        <div style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 9999 }}>
+        <div style={{ position: 'fixed', top: '100px', right: '1.5rem', zIndex: 9999 }}>
           <a 
             href="/videos/Research & Development.mp4"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-ghost" 
             style={{ 
-              color: 'var(--ink)', 
-              borderColor: 'rgba(0,0,0,0.3)', 
+              color: 'white', 
+              border: 'none',
               padding: '0.5rem 1rem', 
               display: 'flex', 
               alignItems: 'center', 
               gap: '0.5rem',
-              background: 'rgba(255,255,255,0.2)',
-              backdropFilter: 'blur(4px)',
+              background: 'var(--harvest)',
               cursor: 'pointer',
               textDecoration: 'none'
             }}
