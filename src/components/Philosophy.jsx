@@ -29,7 +29,7 @@ export default function Philosophy() {
         </div>
 
         <figure className="philo__figure" data-reveal="right">
-          <img src={PHILO_IMG} alt="Agronomist inspecting crop health in a production field at sunset" loading="lazy" style={{ objectPosition: 'right' }} />
+          <img src={PHILO_IMG} alt="Agronomist inspecting crop health in a production field at sunset" loading="lazy" style={{ objectPosition: 'right', border: '5px solid var(--ink)' }} />
           <figcaption>Desert Southwest production agriculture, early evening field inspection.</figcaption>
         </figure>
       </div>
