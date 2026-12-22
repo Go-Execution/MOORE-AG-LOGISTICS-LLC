@@ -1,10 +1,10 @@
+import { PHILOSOPHY_IMAGE } from '../data/media.js'
+
 /*
  * Section 4.2 — Company Philosophy.
  * The bridge between the emotional introduction and the professional services.
  * Reinforces credibility without repeating the documentary's narrative (§4.2).
  */
-const PHILO_IMG = '/images/Let harv sunset.png' // Temporarily replaced low-res image
-
 export default function Philosophy() {
   return (
     <section id="philosophy" className="section philo">
@@ -29,7 +29,17 @@ export default function Philosophy() {
         </div>
 
         <figure className="philo__figure" data-reveal="right">
-          <img src={PHILO_IMG} alt="Agronomist inspecting crop health in a production field at sunset" loading="lazy" style={{ objectPosition: 'right', border: '5px solid var(--ink)' }} />
+          <img
+            src={PHILOSOPHY_IMAGE.src}
+            srcSet={PHILOSOPHY_IMAGE.srcSet}
+            sizes="(max-width: 768px) 100vw, 48vw"
+            width={PHILOSOPHY_IMAGE.width}
+            height={PHILOSOPHY_IMAGE.height}
+            alt={PHILOSOPHY_IMAGE.alt}
+            loading="lazy"
+            decoding="async"
+            style={{ objectPosition: 'right', border: '5px solid var(--ink)' }}
+          />
           <figcaption>Desert Southwest production agriculture, early evening field inspection.</figcaption>
         </figure>
       </div>

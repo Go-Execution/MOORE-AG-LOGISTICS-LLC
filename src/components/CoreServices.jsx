@@ -1,18 +1,17 @@
 import { Link } from 'react-router-dom'
+import { SERVICE_IMAGES } from '../data/media.js'
 
 /*
  * Section 4.3 — Core Services.
  * Concise introduction to the two primary service categories with a direct
- * link to each dedicated page. No detailed descriptions, videos, or galleries
- * here (§4.3) — those live on the service pages.
+ * link to each dedicated page.
  */
 const SERVICES = [
   {
     id: 'agronomic',
     index: '01',
     title: 'Agronomic Services',
-    img: '/images/12 Canteloupe PHN.png',
-    alt: 'Rows of healthy crops in a managed production field',
+    media: SERVICE_IMAGES.agronomic,
     blurb:
       'Practical field experience combined with scientific analysis to deliver customized solutions for soil fertility, plant nutrition, crop health, and crop diagnostics.',
     href: '/agronomic-services',
@@ -21,8 +20,7 @@ const SERVICES = [
     id: 'research',
     index: '02',
     title: 'Research & Development',
-    img: '/images/Variety/Variety trials PHN-2.png',
-    alt: 'Marked agricultural field trial plots',
+    media: SERVICE_IMAGES.research,
     blurb:
       'Scientifically designed research conducted with precision, consistency, and attention to detail—from protocol development and implementation through monitoring, data collection, statistical analysis, and technical reporting.',
     href: '/research',
@@ -51,7 +49,16 @@ export default function CoreServices() {
               style={{ '--reveal-delay': `${i * 120}ms` }}
             >
               <div className="svc-card__media">
-                <img src={s.img} alt={s.alt} loading="lazy" />
+                <img
+                  src={s.media.src}
+                  srcSet={s.media.srcSet}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  width={s.media.width}
+                  height={s.media.height}
+                  alt={s.media.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="svc-card__index">{s.index}</span>
               </div>
               <div className="svc-card__body">

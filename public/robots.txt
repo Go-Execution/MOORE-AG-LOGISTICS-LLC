@@ -1,0 +1,31 @@
+# Robots policy for MOORE AG LOGISTICS LLC (https://mooreaglogistics.com)
+# Allow Google Search, Bing, and AI search/citation crawlers across public pages.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mooreaglogistics.com/sitemap.xml

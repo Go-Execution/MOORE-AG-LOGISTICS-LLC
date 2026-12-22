@@ -1,57 +1,67 @@
-import React, { useState, useEffect } from 'react';
-import { KineticTextReveal } from '../components/ui/KineticTextReveal';
+import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { KineticTextReveal } from '../components/ui/KineticTextReveal'
+import SeoHead from '../components/SeoHead.jsx'
+import { ROUTES } from '../constants/seo.js'
+import { PORTFOLIO_IMAGES } from '../data/media.js'
+import {
+  breadcrumbListJsonLd,
+  imageGalleryJsonLd,
+  webPageJsonLd,
+} from '../services/seo/structuredData.js'
 
-const images = [
-  '/images/12 Canteloupe PHN.png',
-  '/images/Baby Leaf -2 PHN.JPG',
-  '/images/BABY LEAF RAIN phn.JPG',
-  '/images/Canteloupe germ PHN.png',
-  '/images/canteloupe germ-2 PHN.png',
-  '/images/Canteloupe-1 PHN.png',
-  '/images/Celery cloudy morn PHN.png',
-  '/images/Let 3 line PHN.png',
-  '/images/Let 3 line-2 PHN.png',
-  '/images/Let 4 leaf PHN.png',
-  '/images/Let furrow PHN (2).png',
-  '/images/Let Furrow PHN.png',
-  '/images/Let harv sunset.png',
-  '/images/Let head PHN.png',
-  '/images/Let mature PHN.png',
-  '/images/Let seed line PHN.png',
-  '/images/Small Romaine-A.png',
-  '/images/Variety Trials PHN.png',
-  '/images/Watermelons Plants-2.jpg',
-  '/images/Watermelons Plants.jpg',
-  '/images/Bell Pep/Bells-1 PHN.png',
-  '/images/Bell Pep/Bells-10 PHN.png',
-  '/images/Bell Pep/Bells-2 PHN.png',
-  '/images/Bell Pep/Bells-3 PHN.png',
-  '/images/Bell Pep/Bells-4 PHN.png',
-  '/images/Bell Pep/Bells-5 PHN.png',
-  '/images/Bell Pep/Bells-6 PHN.png',
-  '/images/Bell Pep/Bells-7 PHN.png',
-  '/images/Bell Pep/Bells-8 PHN.png',
-  '/images/Bell Pep/Bells-9.png',
-  '/images/Bell Pep/BP harv PHN.png',
-  '/images/Variety/Blck buff PHN-1.jpg',
-  '/images/Variety/Roll Variety trial.png',
-  '/images/Variety/Variety trial PHN-3.png',
-  '/images/Variety/Variety trials PHN-1.png',
-  '/images/Variety/Variety trials PHN-2.png',
-];
+const BREADCRUMBS = [
+  { name: 'Home', path: '/' },
+  { name: 'Photography', path: '/photography' },
+]
+
+const SCHEMAS = [
+  webPageJsonLd({
+    path: ROUTES.PHOTOGRAPHY.path,
+    name: ROUTES.PHOTOGRAPHY.title,
+    description: ROUTES.PHOTOGRAPHY.description,
+    type: 'CollectionPage',
+    breadcrumbItems: BREADCRUMBS,
+  }),
+  breadcrumbListJsonLd(ROUTES.PHOTOGRAPHY.path, BREADCRUMBS),
+  imageGalleryJsonLd({
+    path: ROUTES.PHOTOGRAPHY.path,
+    name: 'Moore Ag Logistics LLC — Desert Southwest Field Photography',
+    description: ROUTES.PHOTOGRAPHY.description,
+    images: PORTFOLIO_IMAGES,
+  }),
+]
+
+const CATEGORIES = ['All', ...Array.from(new Set(PORTFOLIO_IMAGES.map((img) => img.category)))]
 
 export default function Photography() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [currentIndex, setCurrentIndex] = useState(0)
+
+  const filtered =
+    selectedCategory === 'All'
+      ? PORTFOLIO_IMAGES
+      : PORTFOLIO_IMAGES.filter((img) => img.category === selectedCategory)
+
+  const safeIndex = currentIndex < filtered.length ? currentIndex : 0
+  const activeImage = filtered[safeIndex]
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
+      setCurrentIndex((prev) => (prev + 1) % filtered.length)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [filtered.length])
+
+  const handleCategoryChange = (cat) => {
+    setSelectedCategory(cat)
+    setCurrentIndex(0)
+  }
 
   return (
     <main className="page" style={{ paddingTop: '120px' }}>
+      <SeoHead route={ROUTES.PHOTOGRAPHY} schemas={SCHEMAS} />
+
       <div className="container">
         <p className="eyebrow">Portfolio</p>
         <h1 className="mega-title">
@@ -61,6 +71,7 @@ export default function Photography() {
             direction="right"
             stagger={0.14}
             distance={22}
+            immediate
           />
         </h1>
       </div>
@@ -69,79 +80,110 @@ export default function Photography() {
         <div className="container">
           <div className="editorial-panel">
             <p className="editorial-lead">
-              A visual record of our work in the field. Every season presents a new
-              challenge and a new opportunity to optimize growth in the Desert Southwest.
+              A visual record of our work in the field across commercial Desert Southwest production agriculture.
+            </p>
+            <p style={{ color: 'var(--ink-soft)', margin: 0 }}>
+              Every photograph in this portfolio was captured directly during crop monitoring, fertility inspections, and replicated field trials across lettuce, baby leaf greens, cantaloupe, watermelon, bell pepper, and celery acreage.
             </p>
           </div>
 
-          <div style={{
-            marginTop: '2rem',
-            backgroundColor: 'var(--ink)',
-            padding: '2rem',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            borderRadius: '4px'
-          }}>
-            <div style={{
-              position: 'relative',
-              width: '100%',
-              maxWidth: '900px',
-              aspectRatio: '16/9',
-              overflow: 'hidden',
-              backgroundColor: 'transparent'
-            }}>
-              {images.map((img, i) => (
-                <img
-                  key={i}
-                  src={img}
-                  alt={`Field photography ${i + 1}`}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    opacity: i === currentIndex ? 1 : 0,
-                    transition: 'opacity 1s ease-in-out'
-                  }}
-                />
-              ))}
+          <div
+            role="tablist"
+            aria-label="Filter field photographs by crop category"
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '1.5rem' }}
+          >
+            {CATEGORIES.map((cat) => {
+              const active = cat === selectedCategory
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleCategoryChange(cat)}
+                  className={`btn ${active ? 'btn-solid' : 'btn-outline'}`}
+                  style={{ padding: '0.5rem 1rem', fontSize: '0.8rem' }}
+                >
+                  {cat}
+                </button>
+              )
+            })}
+          </div>
+
+          <div
+            style={{
+              backgroundColor: 'var(--ink)',
+              padding: '1.5rem',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              borderRadius: '4px',
+            }}
+          >
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                maxWidth: '900px',
+                aspectRatio: '16/9',
+                overflow: 'hidden',
+                backgroundColor: 'transparent',
+              }}
+            >
+              <img
+                key={activeImage.src}
+                src={activeImage.src}
+                width={activeImage.width}
+                height={activeImage.height}
+                alt={activeImage.alt}
+                decoding="async"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                }}
+              />
 
               <button
-                onClick={() => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)}
+                type="button"
+                aria-label="Previous field photograph"
+                onClick={() =>
+                  setCurrentIndex((prev) => (prev - 1 + filtered.length) % filtered.length)
+                }
                 style={{
                   position: 'absolute',
                   left: '10px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  background: 'rgba(255,255,255,0.7)',
+                  background: 'rgba(255,255,255,0.85)',
+                  color: 'var(--ink)',
                   border: 'none',
                   padding: '0.75rem 1rem',
                   cursor: 'pointer',
                   zIndex: 10,
                   borderRadius: '4px',
-                  fontWeight: 'bold'
+                  fontWeight: 'bold',
                 }}
               >
                 &#8592;
               </button>
               <button
-                onClick={() => setCurrentIndex((prev) => (prev + 1) % images.length)}
+                type="button"
+                aria-label="Next field photograph"
+                onClick={() => setCurrentIndex((prev) => (prev + 1) % filtered.length)}
                 style={{
                   position: 'absolute',
                   right: '10px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  background: 'rgba(255,255,255,0.7)',
+                  background: 'rgba(255,255,255,0.85)',
+                  color: 'var(--ink)',
                   border: 'none',
                   padding: '0.75rem 1rem',
                   cursor: 'pointer',
                   zIndex: 10,
                   borderRadius: '4px',
-                  fontWeight: 'bold'
+                  fontWeight: 'bold',
                 }}
               >
                 &#8594;
@@ -150,10 +192,75 @@ export default function Photography() {
           </div>
 
           <div style={{ textAlign: 'center', marginTop: '1rem', color: 'var(--ink-soft)' }}>
-            Image {currentIndex + 1} of {images.length}
+            <strong>{activeImage.title}</strong> — {activeImage.category} ({safeIndex + 1} of {filtered.length})
+          </div>
+
+          <h2 style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2rem)', marginTop: '3.5rem', marginBottom: '1rem', textTransform: 'uppercase' }}>
+            Complete Field Archive ({filtered.length} Photographs)
+          </h2>
+
+          <div className="editorial-grid" style={{ marginTop: '1rem' }}>
+            {filtered.map((img, idx) => (
+              <figure
+                key={img.src}
+                className="editorial-grid-item no-pad"
+                style={{ margin: 0 }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setCurrentIndex(idx)}
+                  aria-label={`View ${img.title} in main viewer`}
+                  style={{
+                    border: 0,
+                    padding: 0,
+                    margin: 0,
+                    background: 'transparent',
+                    cursor: 'pointer',
+                    display: 'block',
+                    width: '100%',
+                    aspectRatio: '4 / 3',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <img
+                    src={img.src}
+                    width={img.width}
+                    height={img.height}
+                    alt={img.alt}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </button>
+                <figcaption style={{ padding: '0.75rem 1rem', fontSize: '0.88rem', color: 'var(--ink-soft)', borderTop: '1px solid var(--line)' }}>
+                  <strong style={{ color: 'var(--ink)' }}>{img.title}</strong> · {img.category}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <div className="editorial-panel" style={{ marginTop: '3rem' }}>
+            <h2 style={{ fontSize: '1.4rem', marginBottom: '0.75rem' }}>
+              See the Science Behind the Crops
+            </h2>
+            <p style={{ color: 'var(--ink-soft)', marginBottom: '1.25rem' }}>
+              Explore our{' '}
+              <Link to="/agronomic-services" style={{ textDecoration: 'underline', color: 'var(--ink)' }}>
+                Agronomic Services
+              </Link>{' '}
+              and{' '}
+              <Link to="/research" style={{ textDecoration: 'underline', color: 'var(--ink)' }}>
+                Research &amp; Development
+              </Link>{' '}
+              programs or{' '}
+              <Link to="/contact" style={{ textDecoration: 'underline', color: 'var(--ink)' }}>
+                contact Moore Ag Logistics LLC
+              </Link>{' '}
+              directly.
+            </p>
           </div>
         </div>
       </section>
     </main>
-  );
+  )
 }

@@ -1,17 +1,22 @@
 import { useState } from 'react'
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_HREF,
+  LINKEDIN_URL,
+  SERVICE_AREA_DESCRIPTION,
+} from '../constants/seo.js'
 
 /*
  * Section 4.4 — Contact.
- * Concise invitation to initiate direct communication. Telephone, professional
- * email, and an optional contact form (§4.4). Form is front-end only for now —
- * wire to email/CRM on deployment. Placeholder contact details marked TODO.
+ * Direct communication channels: telephone, professional email, service area,
+ * LinkedIn, and a hidden placeholder form until a backend handler is wired.
  */
 export default function Contact() {
   const [sent, setSent] = useState(false)
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    // TODO: connect to email service / form handler on deployment.
     setSent(true)
   }
 
@@ -22,30 +27,36 @@ export default function Contact() {
           <p className="eyebrow" data-reveal="fade">Get in touch</p>
           <h2 data-reveal>Let's talk about your operation.</h2>
           <p data-reveal style={{ '--reveal-delay': '90ms' }}>
-            Whether you're planning next season or diagnosing a problem in the
-            field today, we're ready to help. Reach out directly — no phone
-            trees, no runaround.
+            Whether you are planning preplant fertility for next season,
+            investigating an in-season crop diagnostic issue, or coordinating a
+            replicated field trial, reach out directly — no phone trees, no runaround.
           </p>
 
           <dl className="contact__details">
             <div data-reveal="left" style={{ '--reveal-delay': '120ms' }}>
               <dt>Telephone</dt>
-              {/* TODO: replace with company phone number */}
-              <dd><a href="tel:+19284465642">(928) 446-5642</a></dd>
+              <dd><a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE_DISPLAY}</a></dd>
             </div>
-            <div data-reveal="left" style={{ '--reveal-delay': '200ms' }}>
+            <div data-reveal="left" style={{ '--reveal-delay': '180ms' }}>
               <dt>Email</dt>
-              {/* TODO: replace with professional email address */}
-              <dd><a href="mailto:mmoore@mooreaglogistics.com">mmoore@mooreaglogistics.com</a></dd>
+              <dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
             </div>
-            <div data-reveal="left" style={{ '--reveal-delay': '280ms' }}>
+            <div data-reveal="left" style={{ '--reveal-delay': '240ms' }}>
               <dt>Service Area</dt>
-              <dd>Desert Southwest &amp; surrounding production regions</dd>
+              <dd>{SERVICE_AREA_DESCRIPTION}</dd>
+            </div>
+            <div data-reveal="left" style={{ '--reveal-delay': '300ms' }}>
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                  Moore Ag Logistics LLC on LinkedIn
+                </a>
+              </dd>
             </div>
           </dl>
         </div>
 
-        <div className="contact__form-wrap" data-reveal="right" style={{ visibility: 'hidden', display: 'none' }}>
+        <div className="contact__form-wrap" data-reveal="right" style={{ visibility: 'hidden', display: 'none' }} aria-hidden="true">
           {sent ? (
             <div className="contact__success" role="status">
               <h3>Message received.</h3>

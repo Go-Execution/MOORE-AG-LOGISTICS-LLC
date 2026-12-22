@@ -11,7 +11,7 @@ export default function useScrollReveal() {
   const location = useLocation()
 
   useEffect(() => {
-    // Small delay so React has finished rendering the new page's DOM
+    let io = null
     const timer = setTimeout(() => {
       const els = Array.from(document.querySelectorAll('[data-reveal]'))
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -21,14 +21,18 @@ export default function useScrollReveal() {
         return
       }
 
-      // Reset elements that aren't already in view so they re-animate
+      // Immediately reveal anything already within or near the viewport
       els.forEach((el) => {
         const rect = el.getBoundingClientRect()
-        const inView = rect.top < window.innerHeight && rect.bottom > 0
-        if (!inView) el.classList.remove('is-visible')
+        const inView = rect.top < window.innerHeight * 0.98 && rect.bottom > 0
+        if (inView) {
+          el.classList.add('is-visible')
+        } else {
+          el.classList.remove('is-visible')
+        }
       })
 
-      const io = new IntersectionObserver(
+      io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -37,16 +41,17 @@ export default function useScrollReveal() {
             }
           })
         },
-        { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
       )
 
       els.forEach((el) => {
         if (!el.classList.contains('is-visible')) io.observe(el)
       })
+    }, 16)
 
-      return () => io.disconnect()
-    }, 80)
-
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+      if (io) io.disconnect()
+    }
   }, [location.pathname])
 }

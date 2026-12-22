@@ -10,6 +10,7 @@ import About from './pages/About.jsx'
 import ContactPage from './pages/ContactPage.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import TermsOfUse from './pages/TermsOfUse.jsx'
+import NotFound from './pages/NotFound.jsx'
 import useScrollReveal from './hooks/useScrollReveal.js'
 import './App.css'
 
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-use" element={<TermsOfUse />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </>

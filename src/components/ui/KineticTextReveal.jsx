@@ -70,6 +70,7 @@ export const KineticTextReveal = forwardRef(
       transition = { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
       blur = false,
       autoPlay = true,
+      immediate = true,
       delay = 0,
       onRevealStart,
       onRevealComplete,
@@ -79,7 +80,7 @@ export const KineticTextReveal = forwardRef(
   ) => {
     const shouldReduceMotion = useReducedMotion();
     const [run, setRun] = useState(0);
-    const [visible, setVisible] = useState(false);
+    const [visible, setVisible] = useState(immediate);
 
     const segments = useMemo(() => getSegments(text, splitBy), [text, splitBy]);
     const animatedTotal = segments.filter((s) => s.animated).length;
@@ -97,14 +98,14 @@ export const KineticTextReveal = forwardRef(
     }));
 
     useEffect(() => {
-      if (!autoPlay) return;
+      if (!autoPlay || immediate) return;
       const timeout = window.setTimeout(() => {
         setRun((c) => c + 1);
         setVisible(true);
         onRevealStart?.();
       }, delay * 1000);
       return () => window.clearTimeout(timeout);
-    }, [autoPlay, delay, text, onRevealStart]);
+    }, [autoPlay, immediate, delay, text, onRevealStart]);
 
     const offset = getOffset(direction, distance);
 
@@ -146,7 +147,7 @@ export const KineticTextReveal = forwardRef(
     };
 
     return (
-      <span style={outerStyle} aria-label={text} {...props}>
+      <span style={outerStyle} aria-label={text.replace(/\n+/g, " ")} {...props}>
         {segments.map((segment, index) => {
           if (!segment.animated) {
             return (
@@ -161,7 +162,7 @@ export const KineticTextReveal = forwardRef(
               <motion.span
                 custom={segment.index}
                 variants={variants}
-                initial="hidden"
+                initial={immediate ? false : "hidden"}
                 animate={visible ? "visible" : "hidden"}
                 style={segmentStyle}
                 onAnimationComplete={
@@ -169,6 +170,7 @@ export const KineticTextReveal = forwardRef(
                 }
               >
                 {segment.value}
+                {splitBy === "lines" && index < segments.length - 1 ? " " : null}
               </motion.span>
             </span>
           );

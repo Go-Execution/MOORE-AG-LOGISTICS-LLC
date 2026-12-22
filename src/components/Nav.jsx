@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { LOGO_HEIGHT, LOGO_PATH, LOGO_WIDTH, SITE_NAME } from '../constants/seo.js'
 
 const LINKS = [
   { label: 'Home', to: '/' },
@@ -22,8 +23,14 @@ export default function Nav() {
   return (
     <header className={`nav ${open ? 'nav--open' : ''}`}>
       <div className="nav__inner container">
-        <Link to="/" className="nav__brand" onClick={close}>
-          <img src="/logo/logo.png" alt="MOORE AG LOGISTICS LLC Logo" style={{ height: '62px', marginRight: '10px' }} />
+        <Link to="/" className="nav__brand" onClick={close} aria-label={`${SITE_NAME} Home`}>
+          <img
+            src={LOGO_PATH}
+            alt={`${SITE_NAME} Logo`}
+            width={LOGO_WIDTH}
+            height={LOGO_HEIGHT}
+            style={{ height: '62px', width: 'auto', marginRight: '10px' }}
+          />
         </Link>
 
         <nav className={`nav__links ${open ? 'is-open' : ''}`} aria-label="Primary">
@@ -38,6 +45,7 @@ export default function Nav() {
         </nav>
 
         <button
+          type="button"
           className="nav__toggle"
           aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -49,4 +57,3 @@ export default function Nav() {
     </header>
   )
 }
-
